@@ -1,0 +1,30 @@
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types
+from aiogram.filters import Command
+
+# Apna Token yahan daalein
+API_TOKEN = '8887890069:AAEByKsP8WgFcI6A0uv3-achDx-jIa4HwNw'
+
+# Bot aur Dispatcher setup
+bot = Bot(token=API_TOKEN)
+dp = Dispatcher()
+
+# Start Command handler
+@dp.message(Command("start"))
+async def start_cmd(message: types.Message):
+    await message.answer("Namaste! Knowledge Kaksha ke Study Assistant mein swagat hai! 📚")
+
+# Quote Command handler
+@dp.message(Command("quote"))
+async def quote_cmd(message: types.Message):
+    await message.answer("“Hard work beats talent when talent doesn’t work hard.”")
+
+# Main function
+async def main():
+    print("Bot is running...")
+    await dp.start_polling(bot)
+
+if __name__ == '__main__':
+    logging.basicConfig(level=logging.INFO)
+    asyncio.run(main())
